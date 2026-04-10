@@ -7,7 +7,7 @@ class Program //через nuget підключіть  system.drawing.common
     [STAThread] 
     static void Main(string[] args)
     {
-        string outputPath = "output_art100.txt";
+        string outputPath = "output_art1000.txt";
         var outputProviders = new List<IOutputProvider>
         {
             new FileOutputProvider(outputPath), 

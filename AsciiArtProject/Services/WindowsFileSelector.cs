@@ -1,5 +1,7 @@
-﻿
+﻿using System;
+using System.Windows.Forms;
 using AsciiArtProject.Interfaces;
+using AsciiArtProject.UI; // Підключаємо нашу нову папку
 
 namespace AsciiArtProject.Services
 {
@@ -7,20 +9,23 @@ namespace AsciiArtProject.Services
     {
         public string GetFilePath()
         {
-            using (OpenFileDialog openFileDialog = new OpenFileDialog())
+            // Цей рядок робить так, щоб кнопки виглядали сучасно (як у Windows 10/11), а не як у Windows 98
+            Application.EnableVisualStyles();
+
+            Console.WriteLine("Відкриваємо вікно попереднього перегляду...");
+
+            // Створюємо і показуємо наше власне вікно
+            using (ImagePreviewForm previewForm = new ImagePreviewForm())
             {
-                openFileDialog.Title = "Виберіть зображення для ASCII art";
-                openFileDialog.Filter = "Зображення (*.jpg;*.jpeg;*.png;*.bmp)|*.jpg;*.jpeg;*.png;*.bmp|Всі файли (*.*)|*.*";
-                
-                Console.WriteLine("Відкриваємо вікно вибору файлу...");
-                
-                if (openFileDialog.ShowDialog() == DialogResult.OK)
+                // Якщо користувач вибрав фото і натиснув "Конвертувати!"
+                if (previewForm.ShowDialog() == DialogResult.OK)
                 {
-                    return openFileDialog.FileName;
+                    return previewForm.SelectedFilePath;
                 }
-                
-                return null; 
             }
+
+            // Якщо користувач просто закрив вікно на "хрестик"
+            return null; 
         }
     }
 }
