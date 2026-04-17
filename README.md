@@ -37,13 +37,13 @@ The project uses interface-based design to separate core logic from I/O operatio
    git clone [https://github.com/artem1kaminb/AsciiArtProject.git](https://github.com/artem1kaminb/AsciiArtProject.git)
 
 2.Navigate to the project directory:
-
+```bash
 cd AsciiArtProject
-
+```
 3.Run the application:
-
+```bash
 dotnet run --project AsciiArtProject
-
+```
 
 ## Testing
 
