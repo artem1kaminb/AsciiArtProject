@@ -403,3 +403,7 @@ FodyWeavers.xsd
 
 
 **/.idea/
+
+
+# Ігноруємо папку з логами Serilog
+logs/

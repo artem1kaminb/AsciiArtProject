@@ -18,16 +18,11 @@ namespace AsciiArtProject.Tests
         {
             // Arrange
             var pixels = new PixelData[1, 1];
-            pixels[0, 0] = new PixelData { R = 0, G = 0, B = 0 }; // Чорний
-            
-            // Найтемніший символ у короткій палітрі
+            pixels[0, 0] = new PixelData { R = 0, G = 0, B = 0 }; 
             char expectedChar = '@'; 
-
             // Act
             string result = _converter.ConvertToAscii(pixels);
-
             // Assert
-            // Просто беремо перший символ з результату
             Assert.Equal(expectedChar, result[0]); 
         }
 
@@ -36,13 +31,10 @@ namespace AsciiArtProject.Tests
         {
             // Arrange
             var pixels = new PixelData[1, 1];
-            pixels[0, 0] = new PixelData { R = 255, G = 255, B = 255 }; // Білий
-            
+            pixels[0, 0] = new PixelData { R = 255, G = 255, B = 255 }; 
             char expectedChar = ' '; 
-
             // Act
             string result = _converter.ConvertToAscii(pixels);
-
             // Assert
             Assert.Equal(expectedChar, result[0]); 
         }

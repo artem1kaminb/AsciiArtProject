@@ -1,31 +1,46 @@
 ﻿using System;
 using System.Windows.Forms;
 using AsciiArtProject.Interfaces;
-using AsciiArtProject.UI; // Підключаємо нашу нову папку
+using AsciiArtProject.UI;
+using Serilog;
 
 namespace AsciiArtProject.Services
 {
+    // Provides a Windows Forms graphical interface for the user to select an input image.
     public class WindowsFileSelector : IFileSelector
     {
+        // Invokes the custom ImagePreviewForm and waits for user interaction.
+        // The absolute path to the selected image, or null if the user cancels.
         public string GetFilePath()
         {
-            // Цей рядок робить так, щоб кнопки виглядали сучасно (як у Windows 10/11), а не як у Windows 98
-            Application.EnableVisualStyles();
 
-            Console.WriteLine("Відкриваємо вікно попереднього перегляду...");
+            
+            Log.Debug("Спроба відкрити вікно попереднього перегляду (ImagePreviewForm)...");
 
-            // Створюємо і показуємо наше власне вікно
-            using (ImagePreviewForm previewForm = new ImagePreviewForm())
+            try
             {
-                // Якщо користувач вибрав фото і натиснув "Конвертувати!"
-                if (previewForm.ShowDialog() == DialogResult.OK)
+                // Instantiate and display the custom preview window
+                using (ImagePreviewForm previewForm = new ImagePreviewForm())
                 {
-                    return previewForm.SelectedFilePath;
+                    DialogResult result = previewForm.ShowDialog();
+                    // Check if the user confirmed the image selection
+                    if (result == DialogResult.OK)
+                    {
+                        Log.Information("Користувач успішно вибрав файл: {SelectedFilePath}", previewForm.SelectedFilePath);
+                        return previewForm.SelectedFilePath;
+                    }
+                    else
+                    {
+                        Log.Warning("Користувач закрив вікно вибору файлу без результату (Дія скасована).");
+                        return null; 
+                    }
                 }
             }
-
-            // Якщо користувач просто закрив вікно на "хрестик"
-            return null; 
+            catch (Exception ex)
+            {
+                Log.Error(ex, "Критична помилка під час роботи графічного вікна вибору файлу ImagePreviewForm.");
+                throw;
+            }
         }
     }
 }
